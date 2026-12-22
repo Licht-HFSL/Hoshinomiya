@@ -1,228 +1,620 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- ← これを追加 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>キャラクター図鑑</title>
- <link rel="stylesheet" href="characters.css"> <!-- CSSを外部ファイルで読み込み -->
-
+  <link rel="stylesheet" href="characters.css">
 </head>
 <body>
-  <h1>キャラクター図鑑</h1>
 
- <!-- ヘッダー -->
-  <header>
-    <nav>
-      <a href="index.html">トップ</a>
-      <a href="artworks.html">作品ギャラリー</a>
-      <a href="Лаплавень.html">Лаплавень</a>
-      <a href="World WAR a VisiON.html">World WAR a VisiON</a>
-      <a href="妖行脚百鬼夜行物語.html">妖行脚百鬼夜行物語</a>
-      <a href="不毛論争.html">不毛論争</a>
-      <a href="Lisnoir.html">Lisnoir</a>
-      <a href="聖灰のVampire.html">聖灰のVampire</a>
-      <!-- 必要に応じて作品を追加 -->
-    </nav>
-  </header>
+<!-- ===== サイト共通ヘッダー ===== -->
 
+<header class="site-topbar">
+  <button
+    class="menu-btn"
+    id="menuBtn"
+    type="button"
+    aria-label="メニューを開く"
+    aria-expanded="false"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
 
-  <!-- 🔍 検索フォーム -->
-  <div class="filters">
-    <input type="text" id="searchBox" placeholder="名前で検索">
-    <select id="filterWorld">
-      <option value="">作品（すべて）</option>
-    </select>
-    <select id="filterAffiliation">
-      <option value="">所属（すべて）</option>
-    </select>
-    <select id="filterAttr">
-      <option value="">属性（すべて）</option>
-    </select>
-    <select id="filterGender">
-      <option value="">性別（すべて）</option>
-    </select>
+  <a href="index.html" class="site-logo">星の宮</a>
+</header>
+
+<!-- メニュー展開時の背景 -->
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- スライドメニュー -->
+<aside class="site-header" id="siteHeader">
+
+  <div class="drawer-heading">
+    <span class="drawer-kicker">NAVIGATION</span>
+    <span class="drawer-title">星の宮</span>
+
+    <button
+      class="header-toggle"
+      id="headerToggleBtn"
+      type="button"
+      aria-label="メニューを閉じる"
+    >
+      ×
+    </button>
   </div>
 
-  <!-- キャラ一覧 -->
-  <div class="character-list" id="characterList">
-    <!-- ここにキャラカードを貼り付ける（スプレッドシートから生成したHTML） -->
+  <nav id="nav">
+    <a href="index.html">トップ</a>
+    <a href="characters.html">キャラクター図鑑</a>
+    <a href="artworks.html">作品ギャラリー</a>
+    <a href="Лаплавень.html">Лаплавень</a>
+    <a href="World WAR a VisiON.html">World WAR a VisiON</a>
+    <a href="妖行脚百鬼夜行物語.html">妖行脚百鬼夜行物語</a>
+    <a href="不毛論争.html">不毛論争</a>
+    <a href="Lisnoir.html">Lisnoir</a>
+    <a href="聖灰のVampire.html">聖灰のVampire</a>
+    <a href="VELCRYST.html">VELCRYST</a>
+  </nav>
 
+</aside>
+  <!-- 左側固定フィルター -->
+  <aside class="filter-sidebar">
 
+    <div class="sidebar-heading">
+      <span class="sidebar-kicker">CHARACTER INDEX</span>
+      <h2>検索・絞り込み</h2>
+    </div>
 
+    <div class="filter-group">
+      <label for="searchBox">名前検索</label>
+      <input type="search" id="searchBox" placeholder="キャラクター名">
+    </div>
 
-   <script>
+    <div class="filter-group">
+      <label for="filterWorld">作品</label>
+      <select id="filterWorld">
+        <option value="">作品（すべて）</option>
+      </select>
+    </div>
 
-const WORLDER = [
-  'Лаплавень','World WAR a VisiON','妖行脚百鬼夜行物語','不毛論争','Lisnoir','聖灰のVampire','星海のサルヴァトーレ','鏡楽君主','TRPG'
-];
+    <div class="filter-group">
+      <label for="filterAffiliation">所属</label>
+      <select id="filterAffiliation">
+        <option value="">所属（すべて）</option>
+      </select>
+    </div>
 
-const AFFILIATION = [
-// Лаплавень
-  '星光の子','神様','日本神話','天使','悪魔','魔物',
-// World WAR a VisiON　不毛論争
-  'アメリカ','イギリス','フランス','ドイツ','イタリア','日本','ソビエト','中華民国','フィンランド','ルーマニア',
-// 妖行脚百鬼夜行物語
-  '桜組','椿組','京','江戸','放浪','大江山','鈴鹿山','伊吹山','神格','悪鬼','雅衆','真宵衆','地獄','七仙鬼','十二天将','大蛇八傑','ろくろ庵','月の宮','玉兎','バンド',
-// Lisnoir
-  '黒百合','白百合',
-// 聖灰のVampire
-  '聖教会','始祖','眷属',
-// 星海のサルヴァトーレ
-  '創概','異界渡り',
-// TRPG
-  'CoC','シノビガミ',
-];
+    <div class="filter-group">
+      <label for="filterAttr">属性</label>
+      <select id="filterAttr">
+        <option value="">属性（すべて）</option>
+      </select>
+    </div>
 
-const ATTR_ORDER = [
-  '火属性','雷属性','水属性','氷属性','木属性','風属性','土属性','岩属性','無属性','光属性','闇属性','日属性','月属性','星属性'
-];
+    <div class="filter-group">
+      <label for="filterGender">性別</label>
+      <select id="filterGender">
+        <option value="">性別（すべて）</option>
+      </select>
+    </div>
 
-const GENDER_ORDER = [
-  '男性','女性','無'
-];
+    <div class="filter-group">
+      <label for="filterweapon">武器</label>
+      <select id="filterweapon">
+        <option value="">武器（すべて）</option>
+      </select>
+    </div>
 
-let allCharacters = [];
+    <div class="filter-group">
+      <label for="sortOrder">並び替え</label>
+      <select id="sortOrder">
+        <option value="original">登録順</option>
+        <option value="name-asc">名前順（五十音）</option>
+        <option value="age-asc">年齢順（若い順）</option>
+        <option value="age-desc">年齢順（年上順）</option>
+        <option value="birthday-asc">誕生日順</option>
+      </select>
+    </div>
+
+    <button type="button" id="resetFilters" class="reset-button">
+      条件をリセット
+    </button>
+
+    <p class="sidebar-note">
+      複数の条件を組み合わせて検索できます。
+    </p>
+
+  </aside>
+
+  <!-- 右側メインコンテンツ -->
+  <main class="main-content">
+
+    <h1>キャラクター図鑑</h1>
+
+    <div class="list-heading">
+      <span>CHARACTER LIST</span>
+      <p id="resultCount" aria-live="polite">読み込み中...</p>
+    </div>
+
+    <div class="character-list" id="characterList">
+      <!-- characters.json からカードを生成 -->
+    </div>
+
+  </main>
+
+  <script>
+
+    const WORLDER = [
+      'Лаплавень',
+      'World WAR a VisiON',
+      '妖行脚百鬼夜行物語',
+      '不毛論争',
+      'Lisnoir',
+      '聖灰のVampire',
+      '燦然のペリペティア',
+      'VELCRYST',
+      '星海のサルヴァトーレ',
+      '鏡楽君主',
+      'TRPG'
+    ];
+
+    const AFFILIATION = [
+      '星光の子','神様','日本神話','星宮','天使','悪魔','魔物',
+
+      'アメリカ','イギリス','フランス','ドイツ',
+      'イタリア','日本','ソビエト','中華民国',
+      'フィンランド','ルーマニア',
+
+      '桜組','椿組','京','江戸','放浪','大江山',
+      '鈴鹿山','伊吹山','神格','悪鬼','雅衆',
+      '真宵衆','地獄','七仙鬼','十二天将',
+      '大蛇八傑','ろくろ庵','月の宮','玉兎','バンド',
+
+      '黒百合','白百合',
+
+      '聖教会','始祖','眷属',
+
+      'ペディニテプラ','シルヒューレ',
+      'ヴロモンロス','マルタラット',
+
+      'アステラリウム',
+
+      '創概','異界渡り',
+
+      'CoC','シノビガミ'
+    ];
+
+    const ATTR_ORDER = [
+      '火属性','雷属性','水属性','氷属性',
+      '木属性','風属性','土属性','岩属性',
+      '無属性','光属性','闇属性','日属性',
+      '月属性','星属性'
+    ];
+
+    const GENDER_ORDER = [
+      '男性','女性','無'
+    ];
+
+    const WEAPON_ORDER = [
+      '剣','槍','弓','魔法','杖',
+      '拳','打刀','薙刀','銃','その他'
+    ];
+
+    let allCharacters = [];
 
     // JSONファイルの読み込み
     async function loadCharacters() {
-      const res = await fetch("characters.json"); // JSONファイル名を合わせてね
-      const characters = await res.json();
-      allCharacters = characters; // ★保持
-      renderCharacters(characters);
-      populateFilters(characters);
-    }
 
-    // HTMLにキャラを描画
-    function renderCharacters(characters) {
-      const container = document.getElementById("characterList");
-      container.innerHTML = "";
+      const container = document.getElementById('characterList');
 
-      characters.forEach(c => {
-        const card = document.createElement("div");
-        card.className = "character-card";
-        card.dataset.name = c.name;
-        card.dataset.world = c.world;
-        card.dataset.affiliation = c.affiliation || c.aaffiliation || "";
-        card.dataset.attr = c.attribute;
-        card.dataset.gender = c.gender;
+      try {
 
-        card.innerHTML = `
-        <a href="${c.detailUrl}">
-          <img src="${c.image}" alt="${c.name}">
-          <h3>${c.name}</h3>
-         </a>
+        const response = await fetch('characters.json');
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        allCharacters = await response.json();
+
+        populateFilters(allCharacters);
+        filterCharacters();
+
+      } catch (error) {
+
+        console.error('キャラクター情報を読み込めませんでした:', error);
+
+        container.innerHTML = `
+          <p class="load-error">
+            キャラクター情報を読み込めませんでした。
+            characters.json の場所とファイル名を確認してください。
+          </p>
         `;
-        container.appendChild(card);
 
-        
+        document.getElementById('resultCount').textContent = '読み込みエラー';
+      }
+    }
+
+
+    // セレクトボックスの項目作成
+    function fillSelect(id, preferredOrder, values) {
+
+      const select = document.getElementById(id);
+
+      const available = new Set(values.filter(Boolean));
+
+      const ordered = preferredOrder.filter(value =>
+        available.has(value)
+      );
+
+      const additional = [...available]
+        .filter(value => !preferredOrder.includes(value))
+        .sort((a, b) => a.localeCompare(b, 'ja'));
+
+      [...ordered, ...additional].forEach(value => {
+
+        const option = document.createElement('option');
+
+        option.value = value;
+        option.textContent = value;
+
+        select.appendChild(option);
+
       });
     }
 
-    // フィルタ項目を作成
-    function populateFilters(characters) {
-      const worlds = new Set();
-      const affiliations = new Set();
-      const attrs = new Set();
-      const genders = new Set();
 
-      characters.forEach(c => {
-        if (c.world) worlds.add(c.world);
-        if (c.affiliation || c.aaffiliation) affiliations.add(c.affiliation || c.aaffiliation);
-        if (c.attribute) attrs.add(c.attribute);
-        if (c.gender) genders.add(c.gender);
+    // フィルター項目を作成
+    function populateFilters(characters) {
+
+      fillSelect(
+        'filterWorld',
+        WORLDER,
+        characters.map(c => c.world)
+      );
+
+      fillSelect(
+        'filterAttr',
+        ATTR_ORDER,
+        characters.map(c => c.attribute)
+      );
+
+      fillSelect(
+        'filterGender',
+        GENDER_ORDER,
+        characters.map(c => c.gender)
+      );
+
+      fillSelect(
+        'filterweapon',
+        WEAPON_ORDER,
+        characters.map(c => c.weapon)
+      );
+
+      updateAffiliationByWorld('');
+    }
+
+
+    // 作品に応じて所属を変更
+    function updateAffiliationByWorld(world) {
+
+      const select = document.getElementById('filterAffiliation');
+
+      const current = select.value;
+
+      select.innerHTML =
+        '<option value="">所属（すべて）</option>';
+
+      const targets = world
+        ? allCharacters.filter(c => c.world === world)
+        : allCharacters;
+
+      const available = new Set(
+        targets
+          .map(c => c.affiliation || c.aaffiliation)
+          .filter(Boolean)
+      );
+
+      const ordered = AFFILIATION.filter(value =>
+        available.has(value)
+      );
+
+      const additional = [...available]
+        .filter(value => !AFFILIATION.includes(value))
+        .sort((a, b) => a.localeCompare(b, 'ja'));
+
+      [...ordered, ...additional].forEach(value => {
+
+        const option = document.createElement('option');
+
+        option.value = value;
+        option.textContent = value;
+
+        select.appendChild(option);
+
       });
 
-      function fillSelect(id, values) {
-        const select = document.getElementById(id);
-        [...values].forEach(v => {
-          const opt = document.createElement("option");
-          opt.value = v;
-          opt.textContent = v;
-          select.appendChild(opt);
+      if ([...select.options].some(o => o.value === current)) {
+        select.value = current;
+      }
+    }
+
+
+    // 年齢取得
+    function getAge(character) {
+
+      if (character.age == null || character.age === '') return null;
+
+      const normalizedAge = String(character.age).replace(
+        /[０-９]/g,
+        digit => String.fromCharCode(digit.charCodeAt(0) - 0xFEE0)
+      );
+      const match = normalizedAge.match(/\d+(?:\.\d+)?/);
+
+      if (!match) return null;
+
+      const age = Number(match[0]);
+      return Number.isFinite(age) ? age : null;
+    }
+
+
+    // 誕生日取得
+    function birthdayNumber(value) {
+
+      if (!value) return null;
+
+      const match = String(value).match(
+        /(\d{1,2})月\s*(\d{1,2})日|(\d{1,2})[\/.-](\d{1,2})/
+      );
+
+      if (!match) return null;
+
+      const month = Number(match[1] || match[3]);
+      const day = Number(match[2] || match[4]);
+
+      if (
+        month < 1 || month > 12 ||
+        day < 1 || day > 31
+      ) {
+        return null;
+      }
+
+      return month * 100 + day;
+    }
+
+
+    // 並び替え
+    function sortCharacters(characters) {
+
+      const mode = document.getElementById('sortOrder').value;
+
+      const sorted = [...characters];
+
+      if (mode === 'name-asc') {
+
+        sorted.sort((a, b) =>
+          String(a.name || '').localeCompare(
+            String(b.name || ''),
+            'ja'
+          )
+        );
+
+      } else if (
+        mode === 'age-asc' ||
+        mode === 'age-desc'
+      ) {
+
+        sorted.sort((a, b) => {
+
+          const ageA = getAge(a);
+          const ageB = getAge(b);
+
+          if (ageA == null && ageB == null) return 0;
+          if (ageA == null) return 1;
+          if (ageB == null) return -1;
+
+          return mode === 'age-asc'
+            ? ageA - ageB
+            : ageB - ageA;
+        });
+
+      } else if (mode === 'birthday-asc') {
+
+        sorted.sort((a, b) => {
+
+          const dateA = birthdayNumber(a.birthday);
+          const dateB = birthdayNumber(b.birthday);
+
+          if (dateA == null) return 1;
+          if (dateB == null) return -1;
+
+          return dateA - dateB;
         });
       }
 
-updateAffiliationByWorld('');
-
-
-      fillSelect("filterWorld", WORLDER);
-      fillSelect("filterAttr", ATTR_ORDER);
-      fillSelect("filterGender", GENDER_ORDER);
+      return sorted;
     }
 
-    function updateAffiliationByWorld(world) {
-  const select = document.getElementById("filterAffiliation");
 
-  // 今の選択を退避
-  const current = select.value;
-
-  // 初期化
-  select.innerHTML = '<option value="">所属（すべて）</option>';
-
-  // 対象キャラを絞る
-  const targets = world
-    ? allCharacters.filter(c => c.world === world)
-    : allCharacters;
-
-  // 所属を抽出（重複防止）
-  const set = new Set();
-  targets.forEach(c => {
-    const a = c.affiliation || c.aaffiliation;
-    if (a) set.add(a);
-  });
-
-  // AFFILIATION の順番を維持して追加
-  AFFILIATION.forEach(a => {
-    if (set.has(a)) {
-      const opt = document.createElement("option");
-      opt.value = a;
-      opt.textContent = a;
-      select.appendChild(opt);
-    }
-  });
-
-  // まだ有効なら選択を復元
-  if ([...select.options].some(o => o.value === current)) {
-    select.value = current;
-  }
-}
-
-
-    // フィルタ機能
+    // キャラクター絞り込み
     function filterCharacters() {
-      const search = document.getElementById('searchBox').value.toLowerCase();
+
+      const search = document
+        .getElementById('searchBox')
+        .value
+        .trim()
+        .toLocaleLowerCase();
+
       const world = document.getElementById('filterWorld').value;
       const affiliation = document.getElementById('filterAffiliation').value;
       const attr = document.getElementById('filterAttr').value;
       const gender = document.getElementById('filterGender').value;
+      const weapon = document.getElementById('filterweapon').value;
 
-      document.querySelectorAll('.character-card').forEach(card => {
-        const match =
-          card.dataset.name.toLowerCase().includes(search) &&
-          (!world || card.dataset.world === world) &&
-          (!affiliation || card.dataset.affiliation === affiliation) &&
-          (!attr || card.dataset.attr === attr) &&
-          (!gender || card.dataset.gender === gender);
+      const filtered = allCharacters.filter(character => {
 
-        card.style.display = match ? 'block' : 'none';
+        const name = String(character.name || '').toLocaleLowerCase();
+
+        const characterAffiliation =
+          character.affiliation || character.aaffiliation || '';
+
+        return name.includes(search)
+          && (!world || character.world === world)
+          && (!affiliation || characterAffiliation === affiliation)
+          && (!attr || character.attribute === attr)
+          && (!gender || character.gender === gender)
+          && (!weapon || character.weapon === weapon);
+
       });
+
+      renderCharacters(sortCharacters(filtered));
     }
 
-document.addEventListener("input", e => {
-  if (!e.target.closest(".filters")) return;
 
-  // ワールドが変わったら所属を更新
-  if (e.target.id === "filterWorld") {
-    updateAffiliationByWorld(e.target.value);
+    // キャラクターカード描画
+    function renderCharacters(characters) {
+
+      const container = document.getElementById('characterList');
+
+      container.innerHTML = '';
+
+      characters.forEach(character => {
+
+        const card = document.createElement('article');
+
+        card.className = 'character-card';
+
+        const link = document.createElement('a');
+
+        link.href = character.detailUrl || '#';
+
+        const image = document.createElement('img');
+
+        image.src = character.image || '';
+        image.alt = character.name || 'キャラクター画像';
+        image.loading = 'lazy';
+
+        const name = document.createElement('h3');
+
+        name.textContent = character.name || '名前未設定';
+
+        link.append(image, name);
+
+        card.appendChild(link);
+
+        container.appendChild(card);
+
+      });
+
+      document.getElementById('resultCount').textContent =
+        `${characters.length} 人表示`;
+    }
+
+
+    // フィルター変更時
+    document.querySelector('.filter-sidebar').addEventListener('input', event => {
+
+      if (event.target.id === 'filterWorld') {
+        updateAffiliationByWorld(event.target.value);
+      }
+
+      filterCharacters();
+
+    });
+
+
+    // ソート変更時
+    document.getElementById('sortOrder').addEventListener(
+      'change',
+      filterCharacters
+    );
+
+
+    // 条件リセット
+    document.getElementById('resetFilters').addEventListener('click', () => {
+
+      document.getElementById('searchBox').value = '';
+
+      [
+        'filterWorld',
+        'filterAffiliation',
+        'filterAttr',
+        'filterGender',
+        'filterweapon'
+      ].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+
+      document.getElementById('sortOrder').value = 'original';
+
+      updateAffiliationByWorld('');
+
+      filterCharacters();
+
+    });
+
+
+
+// ===== ヘッダー開閉 =====
+
+const menuBtn = document.getElementById('menuBtn');
+const header = document.getElementById('siteHeader');
+const closeBtn = document.getElementById('headerToggleBtn');
+const overlay = document.getElementById('menuOverlay');
+
+function openMenu() {
+  header.classList.add('open');
+  overlay.classList.add('open');
+  menuBtn.setAttribute('aria-expanded', 'true');
+}
+
+function closeMenu() {
+  header.classList.remove('open');
+  overlay.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+}
+
+menuBtn.addEventListener('click', () => {
+  if (header.classList.contains('open')) {
+    closeMenu();
+  } else {
+    openMenu();
   }
+});
 
-  filterCharacters();
+closeBtn.addEventListener('click', closeMenu);
+overlay.addEventListener('click', closeMenu);
+
+// Escキーで閉じる
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeMenu();
+  }
+});
+
+// 現在のページをハイライト
+const currentPage = decodeURIComponent(
+  location.pathname.split('/').pop()
+);
+
+document.querySelectorAll('#nav a').forEach(link => {
+  const linkPage = decodeURIComponent(
+    link.getAttribute('href').split('/').pop()
+  );
+
+  if (linkPage === currentPage) {
+    link.classList.add('active');
+  }
 });
 
 
-    document.addEventListener("DOMContentLoaded", loadCharacters);
+    document.addEventListener('DOMContentLoaded', loadCharacters);
+
   </script>
 
 </body>
 </html>
-
